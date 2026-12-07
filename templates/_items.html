@@ -1,0 +1,3 @@
+<div class="scroll"><table><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+{% for i in items %}<tr><td>{{ i.product_name }}</td><td>{{ i.unit_price|money }}</td><td>{{ i.quantity }}</td><td>{{ (i.unit_price * i.quantity)|money }}</td></tr>{% endfor %}
+</table></div>

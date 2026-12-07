@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+<div class="card"><span>Total revenue</span><strong>{{ stats.revenue|money }}</strong></div>
+<div class="card"><span>Orders</span><strong>{{ stats.orders }}</strong></div>
+<div class="card"><span>Units sold</span><strong>{{ stats.units }}</strong></div>
+<div class="card"><span>Customers</span><strong>{{ stats.customers }}</strong></div>
+</div>
+<section class="card">
+<h2>Revenue, last 14 days</h2>
+{% if daily_max %}
+<p class="muted">Highest day: {{ daily_max|money }}. Point at a bar to see that day.</p>
+<div class="columns">
+{% for d in daily %}<div class="col" tabindex="0" data-tip="{{ d.label }}: {{ d.value|money }}" aria-label="{{ d.label }}: {{ d.value|money }}">
+<div class="track"><div class="bar" style="height:{{ (d.value / daily_max * 100)|round(2) }}%"></div></div>
+<span>{{ d.label[:2] }}</span></div>{% endfor %}
+</div>
+<p class="muted range"><span>{{ daily[0].label }}</span><span>{{ daily[-1].label }}</span></p>
+{% else %}<p class="muted">No sales in the last 14 days.</p>{% endif %}
+</section>
+<section class="card">
+<h2>Top products by revenue</h2>
+{% for s in top %}<div class="hrow"><span class="name">{{ s.name }}</span>
+<div class="htrack"><div class="hbar" style="width:{{ (s.revenue / top_max * 100)|round(2) }}%"></div></div>
+<span>{{ s.revenue|money }}</span></div>
+{% else %}<p class="muted">No sales yet.</p>{% endfor %}
+</section>
+<h2>Recent orders</h2>{% include "_orders.html" %}
+<h2>Sales and remaining stock</h2>
+<div class="scroll"><table><tr><th>Product</th><th>Sold</th><th>Revenue</th><th>Stock left</th></tr>
+{% for s in sales %}<tr><td>{{ s.name }}{% if not s.active %} <span class="muted">(deleted)</span>{% endif %}</td><td>{{ s.sold }}</td><td>{{ s.revenue|money }}</td>
+<td>{% if not s.active %}–{% else %}{{ s.stock }}{% if s.stock == 0 %} <span class="out">Out of stock</span>{% elif s.stock <= low_stock %} <span class="low">Low</span>{% endif %}{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">No products yet.</td></tr>{% endfor %}
+</table></div>
+<script>
+// Reload when a new order arrives (checked every 3 seconds).
+let latest = null;
+setInterval(async () => {
+  try {
+    const r = await fetch("{{ url_for('latest_order') }}");
+    const id = (await r.json()).id;
+    if (latest !== null && id !== latest) location.reload();
+    latest = id;
+  } catch (e) {}
+}, 3000);
+latest = {{ orders[0].id if orders else 0 }};
+</script>
+{% endblock %}

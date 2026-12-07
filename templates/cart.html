@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<div class="scroll"><table><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+{% for l in lines %}<tr><td>{{ l.product.name }}</td><td>{{ l.product.price|money }}</td>
+<td><form class="row" method="post" action="{{ url_for('cart_update', pid=l.product.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="number" name="qty" value="{{ l.qty }}" min="0" aria-label="Quantity"><button class="secondary">Update</button></form></td>
+<td>{{ l.subtotal|money }}</td></tr>{% endfor %}
+</table></div>
+<p class="price">Total: {{ total|money }}</p><p class="muted">Set quantity to 0 to remove an item.</p>
+<form method="post" action="{{ url_for('checkout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="total" value="{{ total }}">
+<section class="card delivery"><h2>Delivery details</h2>
+<label>Full name<input name="ship_name" autocomplete="name" required value="{{ delivery.ship_name }}"></label>
+<label>Mobile number<input type="tel" name="ship_phone" autocomplete="tel" required value="{{ delivery.ship_phone }}"></label>
+<label>Address (house no., street, area)<textarea name="ship_address" rows="3" autocomplete="street-address" required>{{ delivery.ship_address }}</textarea></label>
+<label>City<input name="ship_city" autocomplete="address-level2" required value="{{ delivery.ship_city }}"></label>
+<label>State<input name="ship_state" autocomplete="address-level1" required value="{{ delivery.ship_state }}"></label>
+<label>PIN code<input name="ship_pin" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required value="{{ delivery.ship_pin }}"></label>
+</section>
+<button>Buy now</button></form>
+{% else %}<p>Your cart is empty. <a href="{{ url_for('shop') }}">Browse products</a></p>{% endif %}
+{% endblock %}

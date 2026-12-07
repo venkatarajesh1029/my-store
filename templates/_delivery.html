@@ -1,0 +1,3 @@
+{% if o.ship_address %}<p><strong>Deliver to:</strong> {{ o.ship_name }}, {{ o.ship_phone }}<br>
+{{ o.ship_address }}, {{ o.ship_city }}, {{ o.ship_state }} - {{ o.ship_pin }}</p>
+{% else %}<p class="muted">No delivery details (ordered before this was added).</p>{% endif %}

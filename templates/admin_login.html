@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card narrow" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><h1>Admin login</h1>
+<label>Username<input name="username" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button>Log in</button><p><a href="/">Back to shop / Customer login</a></p></form>
+{% endblock %}

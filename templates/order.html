@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+<p>{{ order.created_at }} · <a href="{{ url_for('customer_detail', cid=order.customer_id) }}">{{ order.customer_name }}</a> ({{ order.email }})</p>
+{% with o = order %}{% include "_delivery.html" %}{% endwith %}
+{% include "_items.html" %}<p class="price">Total: {{ order.total|money }}</p>
+{% endblock %}

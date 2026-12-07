@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<form class="search" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search products"><button>Search</button></form>
+<div class="grid">
+{% for p in products %}
+<article class="card"><h2>{{ p.name }}</h2><p class="muted">{{ p.description }}</p>
+<p class="price">{{ p.price|money }}</p>
+{% if p.stock %}<p>{{ p.stock }} in stock</p>
+  {% if customer %}<form class="row" method="post" action="{{ url_for('cart_add', pid=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}" aria-label="Quantity"><button>Add to cart</button></form>
+  {% else %}<a href="{{ url_for('login') }}">Log in to buy</a>{% endif %}
+{% else %}<p class="out">Out of stock</p>{% endif %}
+</article>
+{% else %}<p>{{ 'No products match your search.' if q else 'No products yet.' }}</p>
+{% endfor %}
+</div>
+{% endblock %}

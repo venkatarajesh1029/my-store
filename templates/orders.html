@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All orders</h1>{% include "_orders.html" %}
+<script>
+// Reload when a new order arrives (checked every 3 seconds).
+let latest = null;
+setInterval(async () => {
+  try {
+    const r = await fetch("{{ url_for('latest_order') }}");
+    const id = (await r.json()).id;
+    if (latest !== null && id !== latest) location.reload();
+    latest = id;
+  } catch (e) {}
+}, 3000);
+latest = {{ orders[0].id if orders else 0 }};
+</script>
+{% endblock %}

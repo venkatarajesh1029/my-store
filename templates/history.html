@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My purchases</h1>
+{% for o, items in orders %}<section class="card"><h2>Order #{{ o.id }} · {{ o.total|money }}</h2>
+<p class="muted">{{ o.created_at }}</p>{% include "_delivery.html" %}{% include "_items.html" %}</section>
+{% else %}<p>No purchases yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+<div class="scroll"><table><tr><th>Order</th><th>Date</th><th>Customer</th><th>Units</th><th>Total</th></tr>
+{% for o in orders %}<tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.created_at }}</td>
+<td><a href="{{ url_for('customer_detail', cid=o.customer_id) }}">{{ o.customer_name }}</a></td><td>{{ o.units }}</td><td>{{ o.total|money }}</td></tr>
+{% else %}<tr><td colspan="5">No orders yet.</td></tr>{% endfor %}
+</table></div>

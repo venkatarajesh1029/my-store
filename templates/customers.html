@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Registered customers</h1>
+<div class="scroll"><table><tr><th>Name</th><th>Email</th><th>Joined</th><th>Orders</th><th>Spent</th></tr>
+{% for c in customers %}<tr><td><a href="{{ url_for('customer_detail', cid=c.id) }}">{{ c.name }}</a></td><td>{{ c.email }}</td><td>{{ c.created_at }}</td><td>{{ c.orders }}</td><td>{{ c.spent|money }}</td></tr>
+{% else %}<tr><td colspan="5">No customers yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
